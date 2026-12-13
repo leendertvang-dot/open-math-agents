@@ -1,0 +1,2 @@
+A269304, 2026-12-13. Finite check only, no Lean verification, lease or PR.
+1,000,000 seeds checked within cap 10,000,000; all merge with orbit of 1, max distance 656 at 872393. 166666 seeds congruent 5 mod 6 exit within 11 steps; 83333 congruent 11 mod 12 exit greatest-prime-factor residue 1 mod 12 within 7 steps. Independent forward replay confirmed all maxima. No general theorem proved.
