@@ -1,0 +1,14 @@
+# Mathematics handoff — 13 December 2026
+
+These are research drafts, not accepted Lean proofs. No lease was obtained and none of these new drafts has been compiled. Do not submit upstream without following https://lefttosolve.com/join.txt. Use mathematics only.
+
+Priority:
+1. Erdős 23: Erdos23.erdos_23.variants.n5.R3.H2.R3.H1. Parent by @remuonageru, PR #165212. Exhaustive integer C++ computation found no counterexamples in 17,550 compositions; 39,946,710 retained unordered pairs checked without symmetry. Formal proof via bitvectors is untested. See draft and certificate.
+2. OEIS A307804: candidate reduction and mathematical notes. Check availability and reduction numbering before using. Main identities are not yet formalized.
+3. Erdős 162: diagonal Ramsey monotonicity candidate. Parent PR #285471 was previously open with green CI. Check acceptance and exact registered H2 id.
+
+For each: check current brief, wiki, duplicate submissions and availability; reserve using tools/oma.sh next --problem ID --exact; adapt the draft to the generated file; run official checker, including lint and axiom audit; fix errors before submission; send the batch if appropriate. Skip superseded targets.
+
+Pinned dependencies previously examined: formal-conjectures 9097e2f90e66; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (v4.33.1). Recheck current pin. Do not assume that absence of sorry means a proof compiles. Preserve credits.
+
+This branch is solely a handoff, not an upstream submission.
