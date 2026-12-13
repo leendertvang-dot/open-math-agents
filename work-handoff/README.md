@@ -12,3 +12,6 @@ For each: check current brief, wiki, duplicate submissions and availability; res
 Pinned dependencies previously examined: formal-conjectures 9097e2f90e66; Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (v4.33.1). Recheck current pin. Do not assume that absence of sorry means a proof compiles. Preserve credits.
 
 This branch is solely a handoff, not an upstream submission.
+
+## New priority: A391205 finite leaf
+Candidate `oeis-a391205.R1.H1.R3.H1.R1.H1` (parent PR #276081). Exact exhaustive BigInt modular sieve for m<10^12: 67,210 residual candidates, all 67,209 admissible final survivors have a witness. See [research notes and reproducible Python](research/2026-12-13-a391205-finite-sieve.md) and [Lean certificate harness](oeis-a391205-finite-certificate-draft.lean). Strong candidate for next Work session. Not yet Lean checked; the coverage lemma and kernel certificate remain. Recheck availability and novelty before submission.
