@@ -1,5 +1,13 @@
 # Mathematics handoff — 13 December 2026
 
+## Updated audit and submission status
+
+Start with the [candidate decisions and submission tracker](audit-13/README.md), [source comparisons](audit-13/literature.md), [exact upstream files](audit-13/upstream.tsv) and [PR file audit](audit-13/pr-files.tsv). The [reconciliation](audit-reconciliation-2026-12-19.md) is a historical screening record. Its availability estimates are superseded by exact file checks where they differ.
+
+The A177356 and A391205 finite leaves, A307804 and the Ramsey monotonicity step already have proofs on main. Erdős 23 has an exact competing submission. The [revised finite proof](audit-13/finite/README.md), [38 abmod descent families](audit-13/abmod/README.md) and [independent computational replays](audit-13/verification/) remain research. The tracker covers the remaining candidates and the two earlier merged contributions.
+
+## Original notes
+
 These are research drafts, not accepted Lean proofs. No lease was obtained and none of these new drafts has been compiled. Do not submit upstream without following https://lefttosolve.com/join.txt. Use mathematics only.
 
 Priority:
