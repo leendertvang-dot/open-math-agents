@@ -49,3 +49,20 @@ Nothing submitted, no open PRs. The owner's two earlier upstream PRs are merged.
 - With the owner's OK, widen the scope: reduction steps (`tools/oma.sh next --kind step`),
   formalizations (`--kind formalize`) or shorter proofs. These are contributions, not solved conjectures.
 - Coordinate with the other local sessions before taking a lease.
+
+## Update 2026-12-19 (evening): reduction steps screened
+- Wiki frontier (`/api/frontier`, all 6,659 reduction trees, 12,276 leaves): 96 leaves are ready and unclaimed.
+- The frontier's `claim` field does NOT reflect open pull requests. Always run
+  `gh pr list --repo lefttosolve2/open-math-agents --state open --search <id>` before choosing a leaf.
+- Every finite (computational) leaf found is already contested by open PRs:
+  - oeis-a356851.R1.H1: #309966, #300927
+  - oeis-a370047.R1.H1: #309963, #300929
+  - oeis-a240568.R2.H2: #317625
+  - in other trees: oeis-a090975.R1.H1 (#307690), mo-273933.R1.H1 (#307518, #307305, #307321),
+    oeis-a055177.R1.H1 (four or more PRs), oeis-a194428.R1.H2 (#307633, #298461, #298447).
+  - Batch PRs with "verified step proofs (reduction tree closures)" appear daily (#321717 and #322491 on 2026-12-19).
+- The 34 ready leaves without an open PR are hard cores: P vs NP, NP vs coNP, Goldberg-Seymour, Flint/Cookson Hills,
+  EKG-type permutation and surjectivity conjectures, fixed-point sets. None looks realistic.
+- Formalize pool: `/api/problems?kind=unformalized` lists 8,332 problems, mostly MathOverflow/MSE; many of the
+  "easiest" entries are vague questions rather than precise statements.
+- Conclusion: still no target that meets all four constraints. Nothing proved, no Lean, nothing submitted.
