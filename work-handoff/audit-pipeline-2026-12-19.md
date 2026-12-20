@@ -66,3 +66,20 @@ Nothing submitted, no open PRs. The owner's two earlier upstream PRs are merged.
 - Formalize pool: `/api/problems?kind=unformalized` lists 8,332 problems, mostly MathOverflow/MSE; many of the
   "easiest" entries are vague questions rather than precise statements.
 - Conclusion: still no target that meets all four constraints. Nothing proved, no Lean, nothing submitted.
+
+## Update 2026-12-20: "known results, easiest to formalize" list checked
+- Requested by the owner: Erdos723.erdos_723.variants.leq_11, Erdos23.erdos_23.variants.n5,
+  Erdos743.erdos_743.variants.almost_linear_degree, KaplanskyUInvariant.u_invariant_values.variants.nine,
+  Arxiv.math.0608009.dixmier_conjecture.variants.poisson_implication.
+- All five are free (no merged proof, no pending PR), and their Lean statements are faithful (no loophole found),
+  but each is a deep theorem: projective planes of orders 6 and 10 (Lam's computer search), triangle-free graphs
+  on 25 vertices (flag algebras plus McKay's catalogue), the ABCHPT 2021 tree-packing theorem, Izhboldin's
+  u-invariant 9 field, and the Adjamagbo-van den Essen reduction via Azumaya algebras. Not realistic here.
+- The site's difficulty score (21-31 for these) is an automatic estimate and is misleading.
+- Full scan of `/api/problems?kind=known` (9,463 results): only 273 are free (not solved, pending or claimed), and
+  they are deep theorems or huge computations (Ramsey and van der Waerden numbers, Busy Beaver 5, Green-Tao, ...).
+- Erdos697.erdos_697.variants.delta_lt looks elementary, but its delta is defined by choice from the upstream
+  theorem density_exists, whose proof is sorry at the pinned commit, so a proof would inherit sorryAx.
+- The Pratt progression conjecture (perfect-power-products-of-signed-progressions) is probably already in a
+  statement PR: batch PR #308523's title mentions it (file list not verified).
+- Conclusion: no realistic, uncontested target in any category (open, steps, formalize, known).
