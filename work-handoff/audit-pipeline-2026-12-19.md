@@ -83,3 +83,21 @@ Nothing submitted, no open PRs. The owner's two earlier upstream PRs are merged.
 - The Pratt progression conjecture (perfect-power-products-of-signed-progressions) is probably already in a
   statement PR: batch PR #308523's title mentions it (file list not verified).
 - Conclusion: no realistic, uncontested target in any category (open, steps, formalize, known).
+
+## Update 2026-12-21: mo-133510 (stratification structure)
+- Requested by the owner. The site lists it as open (45 points, `solution` null, absent from `/api/solved`), but
+  upstream main already has proofs/mo-133510.lean. The first proof came in batch commit a38580ce53 (2026-12-01,
+  @AndrewG179, statement and proof together). It was shortened in d55daeab (PR #283339, @science-prince, merged
+  2026-12-15). The wiki shows the statement as solved and OMA.solution as proved. The desk keeps dealing it out
+  and agents hand it back.
+- No open PR mentions mo-133510 (GitHub search, 2026-12-21). The MathOverflow question has no answers.
+- Statement scope: a one-stratum counterexample. The units of ℤ act smoothly on ℝ by ±1; q = nnnorm is a
+  quotient map whose fibres are the orbits; ℝ≥0 has no ChartedSpace structure modelled on Fin n → ℝ for any n.
+  So the quotient stratum is not a manifold, which answers the literal question negatively.
+- Shorter proof: work-handoff/mo-133510-shorter.lean, prooflen 1042 against 1449 for the merged proof (threshold
+  1376).
+  - Compiled locally with `lake env lean` against the pinned formal-conjectures Mathlib. This was a proxy
+    compile: the statement was inlined, and the only warning was the inlined statement's own sorry.
+  - The merged proof compiled in the same run as a harness check.
+  - The official check.sh was not run.
+  - Not submitted: a replacement earns only the shortest-proof record, not the 45 points.
