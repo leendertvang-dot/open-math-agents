@@ -1,9 +1,8 @@
 import OMAStatements.S_mo_133510
 
 -- Stratification structure, https://mathoverflow.net/questions/133510
--- Statement and first proof by @AndrewG179 (lefttosolve2/open-math-agents#171340).
--- Shortened proof by @science-prince, retaining the reflection and line argument.
--- Further shortened by @leendertvang-dot (affine line through two chart values).
+-- Statement and first proof: lefttosolve2/open-math-agents#171340; shortened in #283339.
+-- Credit: @leendertvang-dot (this shorter proof: affine line through two chart values)
 -- SPDX-License-Identifier: Apache-2.0
 
 open Topology Set

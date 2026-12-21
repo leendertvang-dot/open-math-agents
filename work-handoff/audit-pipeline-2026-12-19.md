@@ -101,3 +101,7 @@ Nothing submitted, no open PRs. The owner's two earlier upstream PRs are merged.
   - The merged proof compiled in the same run as a harness check.
   - The official check.sh was not run.
   - Not submitted: a replacement earns only the shortest-proof record, not the 45 points.
+- Submitted 2026-12-21 with the owner's approval: PR lefttosolve2/open-math-agents#333096.
+  - Before submitting, the exact file text was compiled: exit 0, axioms propext, Classical.choice, Quot.sound.
+  - The header names earlier work by PR number instead of handle (join.txt: no other handles in a file).
+  - Not merged yet. The shared claims file is pin13/shorter-claims.txt.
