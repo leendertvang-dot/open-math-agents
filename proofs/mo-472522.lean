@@ -1,71 +1,18 @@
 import OMAStatements.S_mo_472522
-
-open OMA.S_mo_472522
-
-open Set Filter Topology
+open OMA.S_mo_472522 Set Filter Topology
 
 theorem OMA.solution : type_of% @OMA.S_mo_472522.main := by
-  intro X _ _ orbit Y hY hfix A B split
-  have hT : ∀ y ∈ Y, Tendsto (fun t => orbit t y) (𝓝[≠] (0 : ℂ)) (𝓝 y) := by
-    intro y hy
-    refine tendsto_const_nhds.congr' ?_
-    exact eventually_nhdsWithin_of_forall fun t ht => (hfix y hy t ht).symm
-  have hmem : ∀ (C : Set Y) (a : Y), (a : X) ∈ plus orbit (Subtype.val '' C) ↔ a ∈ C := by
-    intro C a
-    constructor
-    · rintro ⟨z, ⟨b, hb, rfl⟩, hz⟩
-      have : (a : X) = b := tendsto_nhds_unique (hT a a.2) hz
-      rwa [Subtype.ext this]
-    · intro ha
-      exact ⟨a, ⟨a, ha, rfl⟩, hT a a.2⟩
-  have key : split ↔ A ∪ B = univ ∧ Disjoint A B := by
-    constructor
-    · rintro ⟨h1, h2⟩
-      refine ⟨?_, ?_⟩
-      · apply eq_univ_of_forall
-        intro a
-        have : (a : X) ∈ plus orbit Y := ⟨a, a.2, hT a a.2⟩
-        rw [h1] at this
-        rcases this with h | h
-        · exact Or.inl ((hmem A a).1 h)
-        · exact Or.inr ((hmem B a).1 h)
-      · exact Set.disjoint_left.2 fun a ha hb =>
-          Set.disjoint_left.1 h2 ((hmem A a).2 ha) ((hmem B a).2 hb)
-    · rintro ⟨h1, h2⟩
-      refine ⟨?_, ?_⟩
-      · ext x
-        constructor
-        · rintro ⟨y, hy, hx⟩
-          have : (⟨y, hy⟩ : Y) ∈ A ∪ B := by rw [h1]; exact mem_univ _
-          rcases this with h | h
-          · exact Or.inl ⟨y, ⟨⟨y, hy⟩, h, rfl⟩, hx⟩
-          · exact Or.inr ⟨y, ⟨⟨y, hy⟩, h, rfl⟩, hx⟩
-        · rintro (⟨y, ⟨a, _, rfl⟩, hx⟩ | ⟨y, ⟨a, _, rfl⟩, hx⟩)
-          · exact ⟨a, a.2, hx⟩
-          · exact ⟨a, a.2, hx⟩
-      · refine Set.disjoint_left.2 ?_
-        rintro x ⟨y1, ⟨a, ha, rfl⟩, hx1⟩ ⟨y2, ⟨b, hb, rfl⟩, hx2⟩
-        have : a = b := Subtype.ext (tendsto_nhds_unique hx1 hx2)
-        subst this
-        exact Set.disjoint_left.1 h2 ha hb
-  refine ⟨key, ?_⟩
-  intro hA hB hAn hBn hs
-  obtain ⟨h1, h2⟩ := key.1 hs
-  haveI : ConnectedSpace Y := isConnected_iff_connectedSpace.1 hY
-  have hc : Bᶜ = A := by
-    ext a
-    constructor
-    · intro ha
-      have : a ∈ A ∪ B := by rw [h1]; exact mem_univ _
-      rcases this with h | h
-      · exact h
-      · exact absurd h ha
-    · intro ha hb
-      exact Set.disjoint_left.1 h2 ha hb
-  have hclo : IsClopen A := ⟨hA, hc ▸ hB.isOpen_compl⟩
-  rcases isClopen_iff.1 hclo with h | h
-  · rw [h] at hAn
-    exact not_nonempty_empty hAn
-  · obtain ⟨b, hb⟩ := hBn
-    have : b ∈ A := by rw [h]; exact mem_univ _
-    exact Set.disjoint_left.1 h2 this hb
+  intro X _ _ o Y h f A B s
+  have t (y : Y) : Tendsto (o · y) (𝓝[≠] 0) (𝓝 y.1) :=
+    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun t i => (f y y.2 t i).symm)
+  have m (C : Set Y) (a : Y) : a.1 ∈ plus o (Subtype.val '' C) ↔ a ∈ C :=
+    ⟨fun ⟨_, ⟨b, c, rfl⟩, d⟩ => by rwa [Subtype.ext (tendsto_nhds_unique (t a) d)], fun h => ⟨a, ⟨a, h, rfl⟩, t a⟩⟩
+  have k : s ↔ A ∪ B = univ ∧ Disjoint A B := by
+    refine ⟨fun ⟨a, b⟩ => ⟨eq_univ_of_forall fun y => (a.le ⟨y, y.2, t y⟩).imp (m A y).1 (m B y).1, disjoint_left.2 fun y c d => disjoint_left.1 b ((m A y).2 c) ((m B y).2 d)⟩, fun ⟨a, b⟩ => ⟨ext fun x => ⟨fun ⟨y, c, d⟩ => (a.ge trivial : (⟨y, c⟩ : Y) ∈ A ∪ B).imp (fun h => ⟨y, ⟨⟨y, c⟩, h, rfl⟩, d⟩) fun h => ⟨y, ⟨⟨y, c⟩, h, rfl⟩, d⟩, ?_⟩, disjoint_left.2 ?_⟩⟩
+    · rintro (⟨_, ⟨y, _, rfl⟩, d⟩ | ⟨_, ⟨y, _, rfl⟩, d⟩) <;> exact ⟨y, y.2, d⟩
+    · rintro x ⟨_, ⟨y, c, rfl⟩, d⟩ ⟨_, ⟨z, e, rfl⟩, f⟩
+      exact disjoint_left.1 b c (Subtype.ext (tendsto_nhds_unique d f) ▸ e)
+  refine ⟨k, fun p q a b e => ?_⟩
+  have ⟨u, v⟩ := k.1 e
+  have ⟨x, _, c, d⟩ := isPreconnected_closed_iff.1 (isConnected_iff_connectedSpace.1 h).isPreconnected_univ A B p q u.ge (by simpa) (by simpa)
+  exact disjoint_left.1 v c d
