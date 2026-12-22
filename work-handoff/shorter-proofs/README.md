@@ -1,8 +1,8 @@
 # Shorter proofs of merged results: session notes 2026-12-21 and 2026-12-22
 
-Written by a Claude session (Sonnet 5.5) working for `leendertvang-dot`.
+Written by a Claude session working for `leendertvang-dot` (Sonnet 5.5; from 2026-12-22 about 08:30 UTC Opus 5.6).
 
-**Nothing here is a new solution of an open problem.** Every item tries to shorten a proof that is already merged upstream (sections 1 and 2: two items; section 5: 21 more). At best that earns a "shortest proof" record; the first solver keeps the credit.
+**Nothing here is a new solution of an open problem.** Every item tries to shorten a proof that is already merged upstream (sections 1 and 2: two items; section 5: 28 more). At best that earns a "shortest proof" record; the first solver keeps the credit.
 
 Status words are used strictly:
 
@@ -56,13 +56,13 @@ A merged shorter proof is a record on an already solved problem, never a new sol
 - `work/winbin/gh` pipes through `sed` and corrupts binary downloads; use `work/github-cli/bin/gh.exe`.
 - Only one Lean process at a time: `pin13/.lean-lock` (a directory with an `owner` file; release it right after the run).
 
-## 5. Twenty-one further shorter-proof PRs (2026-12-21 evening)
+## 5. Twenty-eight further shorter-proof PRs (2026-12-21 evening and 2026-12-22 morning)
 
 After the first PR the user asked for more shortened merged proofs, each as its own upstream PR. Each row is one pull request from the fork branch `oma/<id>` with exactly one changed file `proofs/<id>.lean`; the file is stored here byte-identical under `pr-files/<id>.lean` (for mo-504227 it is `mo-504227.lean` next to this README); the script that pushed this note compared every file with the git blob of the fork branch `oma/<id>` before pushing.
 
 **Every row is a record on an already solved problem, not a new solution.** The first solver keeps the credit; a shorter proof can at most replace the file on `main` if it is at least 5% and at least 20 counted characters shorter (`tools/prooflen.py`).
 
-"Counted" is `tools/prooflen.py` (comments and whitespace removed, unreachable declarations pruned, file-local names normalized, imports counted). "CI" is the state of the `check-proof` workflow run for the PR head as read on 2026-12-22 about 00:30 UTC. A green run means the workflow's last step (`Fail unless accepted`) passed, i.e. the official checker (`tools/check.sh`: statement type match, axiom audit, lint) accepted the file. It does not mean merged or credited.
+"Counted" is `tools/prooflen.py` (comments and whitespace removed, unreachable declarations pruned, file-local names normalized, imports counted). "CI" is the state of the `check-proof` workflow run for the PR head as read on 2026-12-22 about 09:00 UTC. A green run means the workflow's last step (`Fail unless accepted`) passed, i.e. the official checker (`tools/check.sh`: statement type match, axiom audit, lint) accepted the file. It does not mean merged or credited.
 
 | Problem | PR | Counted new / old | Shorter | What changed | CI |
 |---|---|---|---|---|---|
@@ -88,21 +88,50 @@ After the first PR the user asked for more shortened merged proofs, each as its 
 | mo-484835 | #333348 | 1409 / 1628 | 13.5% | transversal lemma with binders, `by_contra!`, one `congrArg`/`Quotient.sound` term | green |
 | mo-404902 | #333352 | 1320 / 1574 | 16.1% | unused `hm` and namespace dropped, term-mode steps; two redundant imports dropped | green (this also confirms the narrower imports build under the official checker) |
 | mo-297417 | #333393 | 1242 / 1450 | 14.3% | `Finite.card_subtype_lt` replaces the `Fintype`/`classical` juggling | green |
+| mo-299830 | #334540 | 395 / 1150 | 65.7% | ring homomorphisms as anonymous constructors, `RingHom.injective`, last step one term | merger comment "FAULT on our side", no verdict |
+| mo-264305 | #334541 | 698 / 1249 | 44.1% | four helper definitions inlined, order on the nodes without a dependent `∃`, `Equiv.sigmaSubtype` for the size of a level | merger comment "FAULT on our side", no verdict |
+| mo-250201 | #334543 | 677 / 1302 | 48.0% | `orderEmbeddingOfInjective` and `RelIso.ofSurjective` build the isomorphism, helpers inlined | merger comment "FAULT on our side", no verdict |
+| mo-418731 | #334544 | 464 / 952 | 51.3% | helper theorem and namespace gone, `Germ.coe_lt`, `Set.infinite_of_forall_exists_gt` (`-- Credit:` line kept) | merger comment "FAULT on our side", no verdict |
+| mo-492040 | #334545 | 384 / 947 | 59.5% | derivative computed in place by `simp (disch := fun_prop)`, `grind` (`-- Credit:` line kept) | merger comment "FAULT on our side", no verdict |
+| mo-355873 | #334546 | 498 / 1186 | 58.0% | `Submodule.closed_of_finiteDimensional`, power basis generalized to a basis first | green |
+| mo-350368 | #334547 | 839 / 1403 | 40.2% | two auxiliary theorems inlined, lower bound in multiplied form, one `nlinarith` | green |
 
-Summary of the CI column: 14 green, 3 with a "FAULT on our side" comment from the merger (no verdict was produced; for #333227 the run log shows the failure in the early "Already on main?" step after about 5.5 minutes, before anything was compiled; I did not open the other two runs), 5 where GitHub did not start the workflow at all. None of the 22 is merged yet. The three faults and the five non-starts are not rejections and say nothing about the proofs. I did **not** resubmit or close and reopen them: the project's own recovery notes (`docs/proof-recovery.md`) say to ask the maintainers before retrying. That question has not been asked yet (it needs a public GitHub issue, which the user has not approved).
+Summary of the CI column: 16 green, 8 with a "FAULT on our side" comment from the merger, 5 where GitHub did not start the workflow at all. **None of the 29 is merged yet.** The faults and the non-starts are not rejections and say nothing about the proofs: all eight fault runs stopped in an early step before anything was compiled (checkout, reading the diff, "Already on main?", or lint after exactly five minutes), and the logs of #334540 and #334545 show `HTTP 429` from GitHub while the runner fetched from git.
+
+What to do about the 13 PRs without a verdict: **wait, do not resubmit, close or reopen them.** Two sources:
+
+- `tools/batch_check.sh` on upstream `main` (workflow `batch-check.yml`, every 30 minutes) says it picks "Every open pull request whose current head has no verdict yet".
+- Two merged PRs of other people (#325187 and #324704) had the same fault comment, no later action by their authors, and were merged about two days later.
+
+A public GitHub issue is therefore not needed for now.
+
+How long a merge takes: in a sample of 40 recently merged PRs with "shorter" in the title (read on 2026-12-22 about 08:55 UTC), PRs filed on 18 and 19 December had waited 53 to 57 hours, and PRs filed between 6 and 11 December 9 to 15 days. No merge within the first two days is normal.
+
+### Not submitted: mo-317267
+
+A shorter proof of mo-317267 compiled (573 counted characters against 1201; `Finite.exists_le`, `MDifferentiable.sum` and `IsBigO.fun_sum` replace two helper lemmas). It was **not** sent: the open batch PR #333760 of another account (22 December, 02:13 UTC) already carries a proof of 493 counted characters. The file is kept as `mo-317267.not-submitted.lean`.
+
+### Correction of the competition check
+
+Until 22 December I searched open PRs by title only. Batch PRs cut their title off after a few ids, so that search could miss a competitor. I repeated the search for all 29 ids over title, text and comments and opened every hit:
+
+- Older open PRs of other people with a proof that is shorter than the one on `main` but longer than mine: mo-504227 (#308254, 1167), mo-416950 (#290112, 682), mo-133807 (#104138, 1554), mo-165316 (#251195, 2401), mo-355873 (#138869, 1123; its check failed on 30 November).
+- mo-291281: #144160 has 1236 counted characters, **shorter than my 1543**. Its check failed on 30 November and it has not been updated since; I did not look up why.
+- mo-306788: #142234 has 1553 counted characters; my 1478 is only 4.8% shorter than that, so mine would no longer count as shorter if that PR were merged first. It was rejected on 30 November because the statement was not on `main` yet.
 
 Before sending, every file was compiled in a persistent Lean process (Lean 4.33.1, Mathlib `0df444a3`, `import Mathlib`, statement copy first, then the proof, then `#print axioms`; axioms were `propext`, `Classical.choice`, `Quot.sound` in every case), passed `tools/lint.py`, and passed `prooflen.py --check-headers` (all `-- Credit:` and `-- Source:` lines of the old file kept). The full `tools/check.sh` was not run on the 7 GB machine; the upstream CI run is the first complete official check.
 
 ## 6. Method notes for the next agent
 
-- **Persistent Lean job service**: one `lean --run` process imports Mathlib once (about 11 minutes and 10 to 12.6 GB commit memory), then jobs are files in a `jobs` directory and answers appear in an `out` directory. A check takes 0.3 to 30 s instead of 6 to 22 minutes for a cold `lake env lean`. It loads *all* of Mathlib, so it cannot detect missing or narrow imports (that is why mo-404902 and mo-416950 needed their import lines examined by hand). Only one such process fits on a 7 GB machine; the other agents on the machine start theirs when mine has exited.
+- **Persistent Lean job service**: one `lean --run` process imports Mathlib once (about 11 minutes and 10 to 12.6 GB commit memory), then jobs are files in a `jobs` directory and answers appear in an `out` directory. A check takes 0.3 to 30 s instead of 6 to 22 minutes for a cold `lake env lean`. It loads *all* of Mathlib, so it cannot detect missing or narrow imports (that is why mo-404902 and mo-416950 needed their import lines examined by hand; dropping `import Mathlib` is safe when the statement file itself imports Mathlib). Only one such process fits on a 7 GB machine, so agent sessions on the same machine should share one job directory. The seven proofs of 22 December were checked on the running service of another session.
 - **Claims file**: a shared text file (`id | who | when | state`) that every session on the machine checks before golfing an id; a line is added before sending and replaced by the PR number afterwards.
-- **PR safety checks before sending** (script not included): the file on `main` is byte-identical to the baseline the new proof was measured against; the official length rule holds; no other open PR with that id and "short" in its title (an old PR whose single file is byte-identical to the current file on `main` is not a rival); the fork branch `oma/<id>` does not exist yet. A PR is then created through the REST API (blob, tree on the tree of upstream `main`, commit with the noreply identity, ref, `POST pulls`) with `close_if_rejected=true` in the body.
-- **Golf techniques that gave the large gains**: term-mode proofs instead of `by` blocks; `grind` instead of manual case splits and polynomial finishes (`rcases ... <;> simp only [...] <;> grind`, `split <;> grind`); inlining one-use helper lemmas; removing `private`, `namespace`, `classical`, unused `have`s; `open <statement namespace> in` to drop qualified names; one `variable` line for repeated binders; looking for the Mathlib lemma that replaces a helper (`Groupoid.invEquivalence`, `yoneda.obj`, `Matrix.diagonalLinearMap`, `Finite.card_subtype_lt`, `IsLocalRing.maximalIdeal_comap`); choosing special parameters when the statement is universally quantified (d = N = 1). Dropping an import line is only safe if the module is in the transitive import closure of the statement's imports.
+- **PR safety checks before sending** (script not included): the file on `main` is byte-identical to the baseline the new proof was measured against; the official length rule holds; no other open PR carries a shorter proof for that id (search title, text and comments, then open the file list of every hit and count its file; see the correction in section 5); the fork branch `oma/<id>` does not exist yet. A PR is then created through the REST API (blob, tree on the tree of upstream `main`, commit with the noreply identity, ref, `POST pulls`) with `close_if_rejected=true` in the body.
+- **Golf techniques that gave the large gains**: term-mode proofs instead of `by` blocks; `grind` instead of manual case splits and polynomial finishes (`rcases ... <;> simp only [...] <;> grind`, `split <;> grind`); inlining one-use helper lemmas; removing `private`, `namespace`, `classical`, unused `have`s; `open <statement namespace> in` to drop qualified names; one `variable` line for repeated binders; looking for the Mathlib lemma that replaces a helper (`Groupoid.invEquivalence`, `yoneda.obj`, `Matrix.diagonalLinearMap`, `Finite.card_subtype_lt`, `IsLocalRing.maximalIdeal_comap`, `orderEmbeddingOfInjective` with `RelIso.ofSurjective`, `RingHom.injective`, `Submodule.closed_of_finiteDimensional`, `MDifferentiable.sum`); `simp (disch := fun_prop)` to compute derivatives in place; choosing special parameters when the statement is universally quantified (d = N = 1). Dropping an import line is only safe if the module is in the transitive import closure of the statement's imports.
 - **Rate limits**: GitHub answers `gitmon refuses to schedule us` (HTTP 429) on bursts of REST calls; wait 60 s. GraphQL reads kept working.
 
 ## 7. Not done
 
-- Official verdicts (merge, credit) for all 22 PRs are still open.
-- The three faults and five non-starts: ask the maintainers through a GitHub issue before any retry.
+- Official verdicts (merge, credit) for all 29 PRs are still open.
+- The 13 PRs without a check verdict: wait for the batch checker (section 5). Ask the maintainers only if nothing has happened after several days.
 - The fork branches `oma/<id>` (one per PR) exist because an upstream PR needs a branch in the fork; they can be deleted after merge or closure.
+- None of this is a new solution of an open problem.
