@@ -1,72 +1,20 @@
 import OMAStatements.S_mo_257153
-
-open OMA.S_mo_257153
-
-private theorem cover_iff_dense (s : BinString) (U : Set BinString) :
-    Cover s U ↔ DenseCover s U := by
-  classical
-  constructor
-  · intro h
-    induction h with
-    | mem hu =>
-      intro t ht
-      exact ⟨t, List.prefix_rfl, _, hu, ht⟩
-    | down hst _ ih =>
-      intro w hw
-      exact ih w (hst.trans hw)
-    | ax f _ ih =>
-      intro t ht
-      have htf := f.property t ht
-      obtain ⟨w, hw, u, hu, huw⟩ := ih t ht _ List.prefix_rfl
-      exact ⟨w, htf.trans hw, u, hu, huw⟩
-  · intro h
-    have extensions (t : BinString) :
-        ∃ w, s <+: t → t <+: w ∧ ∃ u ∈ U, u <+: w := by
-      by_cases ht : s <+: t
-      · obtain ⟨w, hw⟩ := h t ht
-        exact ⟨w, fun _ => hw⟩
-      · exact ⟨t, fun hst => (ht hst).elim⟩
-    choose f hf using extensions
-    refine Cover.ax ⟨f, fun t ht => (hf t ht).1⟩ ?_
-    intro t ht
-    obtain ⟨u, hu, huw⟩ := (hf t ht).2
-    exact Cover.down huw (Cover.mem hu)
-
-private theorem complement_dense (P : Set BinString)
-    (directed : ∀ s t, s ∈ P → t ∈ P → ∃ w ∈ P, s <+: w ∧ t <+: w) :
-    DenseCover [] Pᶜ := by
-  classical
-  intro t _
-  by_cases hfalse : t ++ [false] ∈ P
-  · have htrue : t ++ [true] ∈ Pᶜ := by
-      intro htrue_mem
-      obtain ⟨w, _, hfalsew, htruew⟩ := directed _ _ hfalse htrue_mem
-      have hlen : (t ++ [false]).length = (t ++ [true]).length := by simp
-      have heq := (List.prefix_of_prefix_length_le hfalsew htruew hlen.le).eq_of_length hlen
-      simp at heq
-    exact ⟨t ++ [true], List.prefix_append _ _, _, htrue, List.prefix_rfl⟩
-  · have hcompl : t ++ [false] ∈ Pᶜ := hfalse
-    exact ⟨t ++ [false], List.prefix_append _ _, _, hcompl, List.prefix_rfl⟩
+open OMA.S_mo_257153 List
 
 theorem OMA.solution : type_of% @OMA.S_mo_257153.main := by
-  refine ⟨cover_iff_dense, ?_, ?_, ?_, ?_, ?_⟩
-  · intro s U V hs hUV
-    apply (cover_iff_dense s V).2
-    intro t ht
-    obtain ⟨w, htw, u, hu, huw⟩ := (cover_iff_dense s U).1 hs t ht
-    obtain ⟨v, hwv, a, ha, hav⟩ := (cover_iff_dense u V).1 (hUV u hu) w huw
-    exact ⟨v, htw.trans hwv, a, ha, hav⟩
-  · intro s t U hts ht
-    apply (cover_iff_dense s _).2
-    intro v hsv
-    obtain ⟨w, hvw, u, hu, huw⟩ := (cover_iff_dense t U).1 ht v (hts.trans hsv)
-    exact ⟨w, hvw, w, ⟨u, hu, hsv.trans hvw, huw⟩, List.prefix_rfl⟩
-  · intro s hs
-    obtain ⟨_, _, u, hu, _⟩ := (cover_iff_dense s ∅).1 hs s List.prefix_rfl
-    exact hu.elim
-  · intro s _
-    exact Set.mem_univ s
-  · rintro ⟨P, hnil, hdirected, hmeet⟩
-    have hcover := (cover_iff_dense [] Pᶜ).2 (complement_dense P hdirected)
-    obtain ⟨u, hu, huc⟩ := hmeet [] Pᶜ hnil hcover
-    exact huc hu
+  have k s U : Cover s U ↔ DenseCover s U := by
+    refine ⟨fun h => ?_, fun h => ?_⟩
+    · induction h with
+      | mem u => exact fun t h => ⟨t, prefix_rfl, _, u, h⟩
+      | down h _ i => exact fun w j => i w (h.trans j)
+      | ax f _ i => exact fun t h => let ⟨w, j, k⟩ := i t h _ prefix_rfl; ⟨w, (f.2 t h).trans j, k⟩
+    · choose! f a u b c using h
+      exact .ax ⟨f, a⟩ fun t h => .down (c t h) (.mem (b t h))
+  refine ⟨k, fun s U V h i => (k ..).2 fun t j => let ⟨w, a, u, b, c⟩ := (k ..).1 h t j; let ⟨v, d, e⟩ := (k ..).1 (i u b) w c; ⟨v, a.trans d, e⟩, fun s t U h i => (k ..).2 fun v j => let ⟨w, a, u, b, c⟩ := (k ..).1 i v (h.trans j); ⟨w, a, w, ⟨u, b, j.trans a, c⟩, prefix_rfl⟩, fun s h => let ⟨_, _, _, h, _⟩ := (k ..).1 h s prefix_rfl; h.elim, fun _ _ => trivial, fun ⟨P, a, b, c⟩ => ?_⟩
+  have ⟨u, d, e⟩ := c [] Pᶜ a ((k ..).2 fun t _ => by
+    by_cases h : t ++ [false] ∈ P
+    · refine ⟨_, prefix_append t [true], _, fun i => ?_, prefix_rfl⟩
+      have ⟨w, _, c, d⟩ := b _ _ h i
+      simpa using prefix_of_prefix_length_le c d (by simp)
+    · exact ⟨_, prefix_append t [false], _, h, prefix_rfl⟩)
+  exact e d
