@@ -1,55 +1,15 @@
 import OMAStatements.S_mo_369409
 
-open OMA.S_mo_369409
-open scoped CStarAlgebra
-
 theorem OMA.solution : type_of% @OMA.S_mo_369409.main := by
-  intro A _ p q hp hq
-  constructor
-  · rintro ⟨x, y, hxy, hyx⟩
-    have hpp : p * p = p := hp.isIdempotentElem
-    have hqq : q * q = q := hq.isIdempotentElem
-    have hsP : star p = p := hp.isSelfAdjoint.star_eq
-    have hsQ : star q = q := hq.isSelfAdjoint.star_eq
-    have hx : x * p = q * x := by rw [← hyx, ← hxy, mul_assoc]
-    have hy : y * q = p * y := by rw [← hxy, ← hyx, mul_assoc]
-    let X := x * p
-    let Y := y * q
-    have hXY : X * Y = q := by
-      calc
-        X * Y = x * ((p * y) * q) := by simp only [X, Y, mul_assoc]
-        _ = x * ((y * q) * q) := by rw [← hy]
-        _ = q := by rw [mul_assoc y, hqq, ← mul_assoc, hxy, hqq]
-    have hYX : Y * X = p := by
-      calc
-        Y * X = y * ((q * x) * p) := by simp only [X, Y, mul_assoc]
-        _ = y * ((x * p) * p) := by rw [← hx]
-        _ = p := by rw [mul_assoc x, hpp, ← mul_assoc, hyx, hpp]
-    have hYq : Y * q = Y := by simp only [Y, mul_assoc, hqq]
-    letI : PartialOrder A := CStarAlgebra.spectralOrder A
-    letI : StarOrderedRing A := CStarAlgebra.spectralOrderedRing A
-    let b := Y * star Y
-    let c := star X * X
-    have hbc : b * c = p := by
-      calc
-        b * c = Y * (star (X * Y) * X) := by simp only [b, c, star_mul, mul_assoc]
-        _ = p := by rw [hXY, hsQ, ← mul_assoc, hYq, hYX]
-    have hcb : c * b = p := by
-      simpa only [b, c, star_mul, star_star, hsP] using congrArg star hbc
-    have hcomm : Commute b c := hbc.trans hcb.symm
-    let s := CFC.sqrt b
-    have hs : s * s = b := CFC.sqrt_mul_sqrt_self b (mul_star_self_nonneg Y)
-    have hss : star s = s := (IsSelfAdjoint.of_nonneg (CFC.sqrt_nonneg b)).star_eq
-    have hsc : s * c = c * s := hcomm.cfcₙ_nnreal NNReal.sqrt
-    refine ⟨X * s, ?_, ?_⟩
-    · calc
-        star (X * s) * (X * s) = s * c * s := by simp only [star_mul, hss, c, mul_assoc]
-        _ = c * b := by rw [hsc, mul_assoc, hs]
-        _ = p := hcb
-    · calc
-        (X * s) * star (X * s) = X * (s * s) * star X := by simp only [star_mul, hss, mul_assoc]
-        _ = X * b * star X := by rw [hs]
-        _ = (X * Y) * star (X * Y) := by simp only [b, star_mul, mul_assoc]
-        _ = q := by rw [hXY, hsQ, hqq]
-  · rintro ⟨v, hvp, hvq⟩
-    exact ⟨v, star v, hvq, hvp⟩
+  intro A _ p q ⟨a, b⟩ ⟨c, d⟩
+  refine ⟨fun ⟨x, y, e, f⟩ => ?_, fun ⟨v, e, f⟩ => ⟨v, star v, f, e⟩⟩
+  let := CStarAlgebra.spectralOrder A
+  have := CStarAlgebra.spectralOrderedRing A
+  obtain ⟨Y, g, r, w⟩ : ∃ Y, x * Y = q ∧ Y * x = p ∧ Y * star q = Y := ⟨y * q, by rw [← mul_assoc, e, c.eq], by rw [← e, ← mul_assoc, f, mul_assoc, f, a.eq], by rw [d.star_eq, mul_assoc, c.eq]⟩
+  let s := CFC.sqrt (Y * star Y)
+  have h : Y * star Y * (star x * x) = p := by rw [← mul_assoc, mul_assoc Y, ← star_mul, g, w, r]
+  have i : star x * x * (Y * star Y) = p := by simpa [b.star_eq, mul_assoc] using congrArg star h
+  have S : s * s = Y * star Y := CFC.sqrt_mul_sqrt_self _ (mul_star_self_nonneg Y)
+  have T : star s = s := (CFC.sqrt_nonneg _).isSelfAdjoint
+  have j : s * (star x * x) = star x * x * s := (show Commute _ _ from h.trans i.symm).cfcₙ_nnreal NNReal.sqrt
+  exact ⟨x * s, by rw [star_mul, T, mul_assoc, ← mul_assoc _ x, ← mul_assoc, j, mul_assoc, S, i], by rw [star_mul, T, mul_assoc, ← mul_assoc s, S, mul_assoc Y, ← star_mul, g, w, g]⟩
